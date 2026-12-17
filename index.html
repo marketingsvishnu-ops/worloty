@@ -1,313 +1,462 @@
-
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fit & Swim | Fitness Club</title>
+<title>Skycric</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
+:root{
+  --habibi-burgundy:#830010;
+  --habibi-burgundy-dark:#5f000b;
+  --habibi-border:#dedede;
+  --habibi-page:#f4f4f4;
+  --habibi-text:#292929;
 }
 
-body {
-    background: #f4f7fa;
-    color: #222;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
 }
 
-header {
-    background: #071c32;
-    color: white;
-    padding: 20px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+body{
+  background:var(--habibi-page);
+  color:var(--habibi-text);
 }
 
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #00d4ff;
+.container{
+  display:flex;
+  flex-direction:row-reverse;
+  min-height:100vh;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 22px;
+.demo{
+  width:70%;
+  background:#111;
+  position:relative;
 }
 
-nav a:hover {
-    color: #00d4ff;
+iframe{
+  width:100%;
+  height:100vh;
+  border:none;
 }
 
-.hero {
-    min-height: 500px;
-    background: linear-gradient(
-        rgba(0,0,0,.65),
-        rgba(0,0,0,.65)
-    ), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600')
-    center/cover;
-    display: flex;
-    align-items: center;
-    padding: 8%;
-    color: white;
+.right{
+  width:30%;
+  padding:30px 22px;
+  background:linear-gradient(180deg,#fff,#eeece8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow-y:auto;
 }
 
-.hero h1 {
-    font-size: 52px;
-    margin-bottom: 20px;
+.box{
+  width:100%;
+  background:#fff;
+  border:1px solid var(--habibi-border);
+  border-radius:8px;
+  padding:26px 20px;
+  text-align:center;
+  box-shadow:0 8px 28px rgba(48,46,42,.12);
 }
 
-.hero p {
-    font-size: 19px;
-    margin-bottom: 30px;
+.badge{
+  display:inline-block;
+  background:var(--habibi-burgundy);
+  color:#fff;
+  padding:8px 18px;
+  border-radius:30px;
+  font-weight:800;
+  margin-bottom:16px;
 }
 
-.btn {
-    display: inline-block;
-    background: #00bde8;
-    color: #071c32;
-    padding: 14px 28px;
-    text-decoration: none;
-    border-radius: 5px;
-    font-weight: bold;
+h1{
+  font-size:34px;
+  color:var(--habibi-burgundy-dark);
+  margin-bottom:10px;
+  text-transform:uppercase;
 }
 
-section {
-    padding: 65px 8%;
-    text-align: center;
+.sub{
+  font-size:17px;
+  line-height:1.5;
+  margin-bottom:22px;
+  color:#000;
 }
 
-h2 {
-    font-size: 32px;
-    margin-bottom: 35px;
-    color: #071c32;
+.features{
+  display:grid;
+  gap:12px;
+  margin:22px 0;
 }
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 25px;
+.feature{
+  background:linear-gradient(90deg,#f7f6f3,#eeece8);
+  border:1px solid var(--habibi-border);
+  padding:14px;
+  border-radius:14px;
+  font-size:17px;
+  font-weight:700;
 }
 
-.card {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 5px 18px rgba(0,0,0,.1);
-    padding-bottom: 25px;
+.feature span{
+  color:var(--habibi-burgundy-dark);
 }
 
-.card img {
-    width: 100%;
-    height: 190px;
-    object-fit: cover;
+/* Signup Button */
+.signup-btn{
+  display:inline-block;
+  margin-top:8px;
+  padding:9px 16px;
+  background:var(--habibi-burgundy);
+  color:#fff;
+  text-decoration:none;
+  border-radius:9px;
+  font-size:15px;
+  font-weight:800;
+  border:1px solid var(--habibi-burgundy-dark);
+  transition:.3s;
 }
 
-.card h3 {
-    margin: 20px 0 10px;
+.signup-btn:hover{
+  background:var(--habibi-burgundy-dark);
+  transform:scale(1.03);
 }
 
-.card p {
-    padding: 0 18px;
-    line-height: 1.6;
+.website-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:16px;
+  font-size:14px;
+  font-weight:bold;
 }
 
-.schedule {
-    background: #e5f7fc;
+.website-row a{
+  text-decoration:none;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
+.website{
+  color:var(--habibi-burgundy-dark);
 }
 
-th, td {
-    padding: 16px;
-    border: 1px solid #ddd;
+.whatsapp-small{
+  color:#168a45;
 }
 
-th {
-    background: #071c32;
-    color: white;
+.cta{
+  display:block;
+  background:#25D366;
+  color:#fff;
+  text-decoration:none;
+  padding:17px;
+  border-radius:16px;
+  font-size:20px;
+  font-weight:900;
+  margin-top:22px;
+  box-shadow:0 8px 18px rgba(37,211,102,.35);
+  transition:.3s;
 }
 
-.contact {
-    background: #071c32;
-    color: white;
+.cta:hover{
+  transform:scale(1.03);
+  background:#1ebe5d;
 }
 
-.contact h2 {
-    color: white;
+/* Floating Signup Button */
+.floating-signup{
+  position:absolute;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:50;
+  background:var(--habibi-burgundy);
+  color:#fff;
+  padding:12px 24px;
+  border-radius:8px;
+  font-size:18px;
+  font-weight:900;
+  border:3px solid #fff;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(32,127,104,.35);
+  transition:.3s;
+  text-decoration:none;
+  display:inline-block;
 }
 
-form {
-    max-width: 500px;
-    margin: auto;
+.floating-signup:hover{
+  transform:translateX(-50%) scale(1.08);
+  background:var(--habibi-burgundy-dark);
+  box-shadow:0 12px 25px rgba(32,127,104,.45);
 }
 
-input, textarea {
-    width: 100%;
-    padding: 14px;
-    margin: 10px 0;
-    border: none;
-    border-radius: 5px;
+.trust{
+  margin-top:16px;
+  color:#555;
+  font-size:14px;
+  line-height:1.5;
 }
 
-button {
-    background: #00bde8;
-    border: none;
-    padding: 14px 30px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
+.footer{
+  margin-top:18px;
+  font-size:12px;
+  color:#666;
+  line-height:1.5;
 }
 
-footer {
-    background: #041323;
-    color: white;
-    text-align: center;
-    padding: 20px;
+.bonus-popup{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background:rgba(0,0,0,.78);
 }
 
-@media(max-width: 700px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
+.bonus-popup[hidden]{
+  display:none;
+}
 
-    nav a {
-        margin: 6px;
-        display: inline-block;
-    }
+.bonus-dialog{
+  position:relative;
+  width:min(100%,420px);
+  padding:34px 24px 28px;
+  border:2px solid var(--habibi-burgundy);
+  border-radius:10px;
+  background:#fff;
+  text-align:center;
+  color:var(--habibi-text);
+  box-shadow:0 18px 60px rgba(0,0,0,.35);
+  animation:popup-enter .24s ease-out;
+}
 
-    .hero h1 {
-        font-size: 36px;
-    }
+.bonus-close{
+  position:absolute;
+  top:8px;
+  right:12px;
+  border:0;
+  background:transparent;
+  color:var(--habibi-burgundy-dark);
+  font-size:28px;
+  line-height:1;
+  cursor:pointer;
+}
 
-    table {
-        font-size: 13px;
-    }
+.bonus-dialog h2{
+  margin-bottom:10px;
+  color:var(--habibi-burgundy-dark);
+  font-size:30px;
+}
+
+.bonus-dialog p{
+  margin-bottom:22px;
+  color:#455462;
+  line-height:1.5;
+}
+
+.bonus-claim{
+  display:block;
+  padding:14px 18px;
+  border-radius:8px;
+  background:var(--habibi-burgundy);
+  color:#fff;
+  font-size:17px;
+  font-weight:800;
+  text-decoration:none;
+}
+
+.bonus-claim:hover{
+  background:var(--habibi-burgundy-dark);
+}
+
+@keyframes popup-enter{
+  from{opacity:0;transform:translateY(10px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .bonus-dialog{animation:none}
+}
+
+@media(max-width:768px){
+  .container{
+    flex-direction:column-reverse;
+  }
+
+  .demo,
+  .right{
+    width:100%;
+  }
+
+  iframe{
+    height:500px;
+  }
+
+  .right{
+    padding:20px;
+  }
+}
+
+@media(max-width:480px){
+  h1{
+    font-size:28px;
+  }
+
+  .sub{
+    font-size:16px;
+  }
+
+  .feature{
+    font-size:16px;
+    padding:12px;
+  }
+
+  .signup-btn{
+    font-size:14px;
+    padding:8px 13px;
+  }
+
+  .cta{
+    font-size:18px;
+    padding:15px;
+  }
+
+  .website-row{
+    flex-direction:column;
+    gap:8px;
+  }
 }
 </style>
+
 </head>
 
 <body>
 
-<header>
-    <div class="logo">FIT & SWIM</div>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#gym">Gym</a>
-        <a href="#swimming">Swimming</a>
-        <a href="#schedule">Schedule</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</header>
-
-<div class="hero" id="home">
-    <div>
-        <h1>Transform Your Body</h1>
-        <p>Build strength, improve stamina and enjoy a healthier lifestyle.</p>
-        <a href="#gym" class="btn">Explore Programs</a>
-    </div>
+<div class="bonus-popup" id="bonusPopup" role="dialog" aria-modal="true" aria-labelledby="bonusTitle">
+  <div class="bonus-dialog">
+    <button class="bonus-close" id="bonusClose" type="button" aria-label="Close bonus popup">&times;</button>
+    <h2 id="bonusTitle">Bonus Offer</h2>
+    <p>10% Deposit Bonus<br>15% Losing Bonus<br>3% Referral Bonus</p>
+    <a class="bonus-claim" href="http://www.skyb2c.com/?code=AUREVIX639">Sign Up with Skycric</a>
+  </div>
 </div>
 
-<section id="gym">
-    <h2>Gym Training Programs</h2>
-    <div class="cards">
+<div class="container">
 
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600" alt="Strength training">
-            <h3>Strength Training</h3>
-            <p>Build muscle, improve strength and develop a stronger body.</p>
-        </div>
+  <div class="demo">
+    <a href="http://www.skyb2c.com/?code=AUREVIX639" target="_blank" rel="noopener noreferrer" class="floating-signup">SIGN UP WITH Skycric</a>
+    <iframe src="http://www.skyb2c.com/?code=AUREVIX639"></iframe>
+  </div>
 
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=600" alt="Cardio training">
-            <h3>Cardio Fitness</h3>
-            <p>Improve heart health, endurance and overall fitness.</p>
-        </div>
+  <div class="right">
+    <div class="box">
 
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600" alt="Personal training">
-            <h3>Personal Training</h3>
-            <p>Follow structured workouts designed around your goals.</p>
-        </div>
+  <div class="badge">Skycric</div>
 
+  <h1>Get Your ID Now</h1>
+
+  <p class="sub">
+    Fast auto website service with easy deposit support.
+    New users can start quickly through WhatsApp.
+  </p>
+
+  <div class="features">
+
+    <div class="feature">
+      Minimum Deposit: <span>₹100 Only</span>
     </div>
-</section>
 
-<section id="swimming" class="schedule">
-    <h2>Swimming Programs</h2>
-    <div class="cards">
-
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=600" alt="Swimming lessons">
-            <h3>Swimming Lessons</h3>
-            <p>Learn swimming techniques and develop water confidence.</p>
-        </div>
-
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1560090995-01632a28895b?w=600" alt="Swimming fitness">
-            <h3>Fitness Swimming</h3>
-            <p>Improve stamina and train your entire body.</p>
-        </div>
-
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=600" alt="Pool training">
-            <h3>Pool Training</h3>
-            <p>Enjoy low-impact workouts in the swimming pool.</p>
-        </div>
-
+    <div class="feature">
+      Welcome Bonus: <span>10%</span>
     </div>
-</section>
 
-<section id="schedule">
-    <h2>Weekly Training Schedule</h2>
-    <table>
-        <tr>
-            <th>Day</th>
-            <th>Activity</th>
-            <th>Duration</th>
-        </tr>
-        <tr><td>Monday</td><td>Upper Body Gym</td><td>45 Minutes</td></tr>
-        <tr><td>Tuesday</td><td>Swimming</td><td>30 Minutes</td></tr>
-        <tr><td>Wednesday</td><td>Lower Body Gym</td><td>45 Minutes</td></tr>
-        <tr><td>Thursday</td><td>Swimming</td><td>30 Minutes</td></tr>
-        <tr><td>Friday</td><td>Full Body Gym</td><td>45 Minutes</td></tr>
-        <tr><td>Saturday</td><td>Swimming</td><td>40 Minutes</td></tr>
-        <tr><td>Sunday</td><td>Rest</td><td>Recovery</td></tr>
-    </table>
-</section>
+    <div class="feature">
+      Skycric Signup:
+      <a
+        class="signup-btn"
+        href="http://www.skyb2c.com/?code=AUREVIX639"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Sign Up with Skycric
+      </a>
+    </div>
 
-<section class="contact" id="contact">
-    <h2>Contact Us</h2>
-    <p>Start your fitness journey today!</p>
+    <div class="feature">
+      Quick Help:
+      <span>Deposit &amp; Withdrawal Support</span>
+    </div>
 
-    <form id="contactForm">
-        <input type="text" placeholder="Your Name" required>
-        <input type="email" placeholder="Your Email" required>
-        <textarea placeholder="Your Message" rows="5" required></textarea>
-        <button type="submit">Send Message</button>
-    </form>
-</section>
+  </div>
 
-<footer>
-    <p>© 2026 Fit & Swim. All Rights Reserved.</p>
-</footer>
+  <div class="website-row">
+
+    <a
+      class="website"
+      href="http://www.skyb2c.com/?code=AUREVIX639"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      🌐 http://www.skyb2c.com/?code=AUREVIX639
+    </a>
+
+    <a
+      class="whatsapp-small"
+      href="https://wa.me/+447351246499"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      💬 WhatsApp
+    </a>
+
+  </div>
+
+  <a
+    class="cta"
+    href="https://wa.me/+447351246499?text=Hello%20I%20want%20new%20Skycric%20ID"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    📲 WhatsApp Now
+  </a>
+
+  <p class="trust">
+    ✅ Trusted Skycric Support<br>
+    ✅ Simple Process<br>
+    ✅ Fast Response
+  </p>
+
+  <div class="footer">
+    18+ Only | Play Responsibly | Follow Your Local Laws | T&amp;C Apply
+  </div>
+
+</div>
+
+  </div>
+
+</div>
 
 <script>
-document.getElementById("contactForm")
-.addEventListener("submit", function(event) {
-    event.preventDefault();
-    alert("Thank you! Your message has been received.");
-    this.reset();
+const bonusPopup = document.getElementById('bonusPopup');
+const bonusClose = document.getElementById('bonusClose');
+
+function closeBonusPopup(){
+  bonusPopup.hidden = true;
+}
+
+bonusClose.addEventListener('click', closeBonusPopup);
+bonusPopup.addEventListener('click', (event) => {
+  if(event.target === bonusPopup) closeBonusPopup();
+});
+document.addEventListener('keydown', (event) => {
+  if(event.key === 'Escape') closeBonusPopup();
 });
 </script>
 
