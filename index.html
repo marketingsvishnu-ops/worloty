@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fit & Swim | Fitness Club</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fa;
+    color: #222;
+}
+
+header {
+    background: #071c32;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #00d4ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+}
+
+nav a:hover {
+    color: #00d4ff;
+}
+
+.hero {
+    min-height: 500px;
+    background: linear-gradient(
+        rgba(0,0,0,.65),
+        rgba(0,0,0,.65)
+    ), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600')
+    center/cover;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 52px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #00bde8;
+    color: #071c32;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 35px;
+    color: #071c32;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0,0,0,.1);
+    padding-bottom: 25px;
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 20px 0 10px;
+}
+
+.card p {
+    padding: 0 18px;
+    line-height: 1.6;
+}
+
+.schedule {
+    background: #e5f7fc;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 16px;
+    border: 1px solid #ddd;
+}
+
+th {
+    background: #071c32;
+    color: white;
+}
+
+.contact {
+    background: #071c32;
+    color: white;
+}
+
+.contact h2 {
+    color: white;
+}
+
+form {
+    max-width: 500px;
+    margin: auto;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+}
+
+button {
+    background: #00bde8;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+footer {
+    background: #041323;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 6px;
+        display: inline-block;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FIT & SWIM</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#gym">Gym</a>
+        <a href="#swimming">Swimming</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div>
+        <h1>Transform Your Body</h1>
+        <p>Build strength, improve stamina and enjoy a healthier lifestyle.</p>
+        <a href="#gym" class="btn">Explore Programs</a>
+    </div>
+</div>
+
+<section id="gym">
+    <h2>Gym Training Programs</h2>
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600" alt="Strength training">
+            <h3>Strength Training</h3>
+            <p>Build muscle, improve strength and develop a stronger body.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=600" alt="Cardio training">
+            <h3>Cardio Fitness</h3>
+            <p>Improve heart health, endurance and overall fitness.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600" alt="Personal training">
+            <h3>Personal Training</h3>
+            <p>Follow structured workouts designed around your goals.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="swimming" class="schedule">
+    <h2>Swimming Programs</h2>
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=600" alt="Swimming lessons">
+            <h3>Swimming Lessons</h3>
+            <p>Learn swimming techniques and develop water confidence.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1560090995-01632a28895b?w=600" alt="Swimming fitness">
+            <h3>Fitness Swimming</h3>
+            <p>Improve stamina and train your entire body.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=600" alt="Pool training">
+            <h3>Pool Training</h3>
+            <p>Enjoy low-impact workouts in the swimming pool.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="schedule">
+    <h2>Weekly Training Schedule</h2>
+    <table>
+        <tr>
+            <th>Day</th>
+            <th>Activity</th>
+            <th>Duration</th>
+        </tr>
+        <tr><td>Monday</td><td>Upper Body Gym</td><td>45 Minutes</td></tr>
+        <tr><td>Tuesday</td><td>Swimming</td><td>30 Minutes</td></tr>
+        <tr><td>Wednesday</td><td>Lower Body Gym</td><td>45 Minutes</td></tr>
+        <tr><td>Thursday</td><td>Swimming</td><td>30 Minutes</td></tr>
+        <tr><td>Friday</td><td>Full Body Gym</td><td>45 Minutes</td></tr>
+        <tr><td>Saturday</td><td>Swimming</td><td>40 Minutes</td></tr>
+        <tr><td>Sunday</td><td>Rest</td><td>Recovery</td></tr>
+    </table>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Start your fitness journey today!</p>
+
+    <form id="contactForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Fit & Swim. All Rights Reserved.</p>
+</footer>
+
+<script>
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+    alert("Thank you! Your message has been received.");
+    this.reset();
+});
+</script>
+
+</body>
+</html>
